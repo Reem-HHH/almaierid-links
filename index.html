@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&#1585;&#1608;&#1575;&#1576;&#1591; &#1575;&#1604;&#1601;&#1589;&#1608;&#1604; &#1575;&#1604;&#1575;&#1601;&#1578;&#1585;&#1575;&#1590;&#1610;&#1577; | Virtual Classroom Links</title>
+  <style>
+    :root {
+      --teams: #6264a7;
+      --teams-dark: #464775;
+      --teams-soft: #f3f2ff;
+      --uae-red: #d71f2a;
+      --uae-green: #168a43;
+      --ink: #27213f;
+      --muted: #68637d;
+      --line: #dfdef4;
+      --sand: #fff8ea;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        linear-gradient(90deg, var(--uae-red) 0 12px, transparent 12px),
+        radial-gradient(circle at top left, rgba(22, 138, 67, 0.14), transparent 32%),
+        linear-gradient(135deg, #fbf7ec 0%, #f2f0ff 48%, #ffffff 100%);
+      color: var(--ink);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+    }
+
+    .lang-ar {
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    body.english {
+      direction: ltr;
+    }
+
+    .lang-en {
+      display: none !important;
+    }
+
+    body.english .lang-ar {
+      display: none !important;
+    }
+
+    body.english .lang-en {
+      display: block !important;
+    }
+
+    body.english .badge.lang-en {
+      display: inline-flex !important;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 22px;
+    }
+
+    .header {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .brand-row {
+      align-items: center;
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .header-actions {
+      align-items: center;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .school-brand {
+      align-items: center;
+      display: flex;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .school-logo {
+      background: transparent;
+      border: 0;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
+      display: block;
+      height: 62px;
+      object-fit: contain;
+      padding: 0;
+      width: 152px;
+    }
+
+    .school-name {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .school-name strong {
+      color: var(--white);
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    .school-name span {
+      color: rgba(255, 255, 255, 0.82);
+      font-family: Tahoma, Arial, "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .badge {
+      align-items: center;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(70, 71, 117, 0.08);
+      color: var(--teams-dark);
+      display: inline-flex;
+      font-size: 0.9rem;
+      font-weight: 700;
+      gap: 8px;
+      padding: 8px 14px;
+      width: fit-content;
+    }
+
+    .language-toggle {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(70, 71, 117, 0.08);
+      color: var(--teams-dark);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      min-height: 38px;
+      padding: 8px 14px;
+    }
+
+    .language-toggle:hover,
+    .language-toggle:focus-visible {
+      background: var(--teams-soft);
+      outline: 3px solid rgba(255, 255, 255, 0.44);
+      outline-offset: 2px;
+    }
+
+    .badge-mark {
+      background: linear-gradient(135deg, var(--uae-green), var(--teams));
+      border-radius: 50%;
+      height: 12px;
+      width: 12px;
+    }
+
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(98, 100, 167, 0.96), rgba(70, 71, 117, 0.94)),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.12) 0 10px, transparent 10px 20px);
+      border-radius: 8px;
+      box-shadow: 0 18px 40px rgba(70, 71, 117, 0.18);
+      color: var(--white);
+      overflow: hidden;
+      padding: 26px 34px 30px;
+      position: relative;
+    }
+
+    .hero::after {
+      background: linear-gradient(90deg, var(--uae-red), var(--white), var(--uae-green), #111111);
+      bottom: 0;
+      content: "";
+      height: 8px;
+      left: 0;
+      position: absolute;
+      right: 0;
+    }
+
+    .hero h1 {
+      color: inherit;
+      font-size: clamp(2rem, 4.4vw, 3.45rem);
+      letter-spacing: 0;
+      line-height: 1.18;
+      margin: 0;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero p {
+      color: inherit;
+      font-size: 1rem;
+      line-height: 1.75;
+      margin: 0;
+      max-width: 680px;
+      opacity: 0.9;
+    }
+
+    .hero-ar {
+      direction: rtl;
+      font-family: Tahoma, Arial, "Segoe UI", sans-serif;
+      justify-self: stretch;
+      max-width: 820px;
+      text-align: right;
+      unicode-bidi: isolate;
+      width: 100%;
+    }
+
+    body.english .hero-ar {
+      text-align: left;
+    }
+
+    .hero-ar h1 {
+      font-size: clamp(1.75rem, 3.35vw, 2.8rem);
+      line-height: 1.22;
+      margin-bottom: 10px;
+    }
+
+    .hero-ar p {
+      line-height: 1.85;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .view-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    [dir="rtl"],
+    .lang-ar {
+      font-family: Tahoma, Arial, "Segoe UI", sans-serif;
+    }
+
+    [dir="rtl"] .class-pill {
+      direction: rtl;
+      text-align: right;
+    }
+
+    [dir="rtl"] .class-code {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    [dir="rtl"] .link-button {
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    [dir="rtl"] .class-title,
+    [dir="rtl"] .shared-label,
+    [dir="rtl"] .note,
+    [dir="rtl"] .card-header {
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 16px 34px rgba(70, 71, 117, 0.11);
+      overflow: hidden;
+    }
+
+    .card-header {
+      align-items: center;
+      background: linear-gradient(90deg, var(--sand), var(--teams-soft));
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      padding: 18px 22px;
+    }
+
+    .card-header h2 {
+      color: var(--ink);
+      font-size: 1.2rem;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .card-header span {
+      color: var(--muted);
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 16px 20px;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    [dir="rtl"] th,
+    [dir="rtl"] td {
+      text-align: right;
+    }
+
+    thead th:last-child,
+    td:last-child {
+      text-align: center;
+      width: 38%;
+    }
+
+    thead th:first-child,
+    td:first-child {
+      width: 62%;
+    }
+
+    th {
+      background: #faf9ff;
+      color: var(--teams-dark);
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    tr:nth-child(even) {
+      background: #fbfbff;
+    }
+
+    tr:hover {
+      background: #f4f3ff;
+    }
+
+    tr[data-grade] {
+      border-left: 5px solid var(--grade-color);
+    }
+
+    [dir="rtl"] tr[data-grade] {
+      border-left: 0;
+      border-right: 5px solid var(--grade-color);
+    }
+
+    tr[data-grade="1"] {
+      --grade-color: #168a43;
+      --grade-border: #a8d8ba;
+      --grade-soft: #eaf7ef;
+    }
+
+    tr[data-grade="2"] {
+      --grade-color: #6264a7;
+      --grade-border: #c9c7ea;
+      --grade-soft: #f1f0ff;
+    }
+
+    tr[data-grade="3"] {
+      --grade-color: #d71f2a;
+      --grade-border: #efb9be;
+      --grade-soft: #fff0f1;
+    }
+
+    tr[data-grade="4"] {
+      --grade-color: #111111;
+      --grade-border: #c9c9c9;
+      --grade-soft: #f2f2f2;
+    }
+
+    .grade-card[data-grade="1"] {
+      --grade-color: #168a43;
+      --grade-border: #a8d8ba;
+      --grade-soft: #eaf7ef;
+    }
+
+    .grade-card[data-grade="2"] {
+      --grade-color: #6264a7;
+      --grade-border: #c9c7ea;
+      --grade-soft: #f1f0ff;
+    }
+
+    .grade-card[data-grade="3"] {
+      --grade-color: #d71f2a;
+      --grade-border: #efb9be;
+      --grade-soft: #fff0f1;
+    }
+
+    .grade-card[data-grade="4"] {
+      --grade-color: #111111;
+      --grade-border: #c9c9c9;
+      --grade-soft: #f2f2f2;
+    }
+
+    .grade-choice[data-grade="1"] {
+      --grade-color: #168a43;
+      --grade-border: #a8d8ba;
+      --grade-soft: #eaf7ef;
+    }
+
+    .grade-choice[data-grade="2"] {
+      --grade-color: #6264a7;
+      --grade-border: #c9c7ea;
+      --grade-soft: #f1f0ff;
+    }
+
+    .grade-choice[data-grade="3"] {
+      --grade-color: #d71f2a;
+      --grade-border: #efb9be;
+      --grade-soft: #fff0f1;
+    }
+
+    .grade-choice[data-grade="4"] {
+      --grade-color: #111111;
+      --grade-border: #c9c9c9;
+      --grade-soft: #f2f2f2;
+    }
+
+    .grade-row th {
+      background: linear-gradient(90deg, var(--grade-soft), #ffffff);
+      border-bottom: 1px solid var(--line);
+      color: var(--grade-color);
+      font-size: 0.98rem;
+      letter-spacing: 0;
+      line-height: 1.55;
+      padding: 11px 20px;
+      text-transform: none;
+    }
+
+    [dir="rtl"] .grade-row th {
+      background: linear-gradient(270deg, var(--grade-soft), #ffffff);
+    }
+
+    td:first-child {
+      font-weight: 700;
+    }
+
+    .class-pill {
+      align-items: center;
+      display: inline-flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      line-height: 1.55;
+    }
+
+    .class-code {
+      background: var(--grade-soft, var(--teams-soft));
+      border: 1px solid var(--grade-border, #c9c7ea);
+      border-radius: 6px;
+      color: var(--grade-color, var(--teams-dark));
+      display: inline-flex;
+      font-weight: 800;
+      font-size: 0.96rem;
+      line-height: 1;
+      padding: 7px 9px;
+      white-space: nowrap;
+    }
+
+    .class-title {
+      color: var(--ink);
+      font-size: 1.02rem;
+      line-height: 1.65;
+    }
+
+    .shared-label {
+      background: #fff8d8;
+      border: 1px solid #eadb8a;
+      border-radius: 999px;
+      color: #6b5c12;
+      display: inline-flex;
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.25;
+      padding: 6px 9px;
+      white-space: nowrap;
+    }
+
+    .grade-picker {
+      background: #f8f7ff;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .grade-picker > .grade-choice {
+      order: 1;
+      flex: 1 1 calc(25% - 14px);
+    }
+
+    .grade-picker > .grade-card {
+      order: 2;
+      flex-basis: 100%;
+    }
+
+    .grade-choice {
+      background: var(--white);
+      border: 1px solid var(--grade-border);
+      border-top: 6px solid var(--grade-color);
+      border-radius: 8px;
+      box-shadow: 0 12px 24px rgba(70, 71, 117, 0.08);
+      color: var(--grade-color);
+      cursor: pointer;
+      display: grid;
+      font: inherit;
+      place-items: center;
+      min-height: 124px;
+      padding: 16px;
+      text-align: center;
+      transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+    }
+
+    .grade-choice:hover,
+    .grade-choice:focus-visible,
+    .grade-choice.is-active {
+      background: var(--grade-soft);
+      box-shadow: 0 16px 30px rgba(70, 71, 117, 0.13);
+      outline: 0;
+      transform: translateY(-2px);
+    }
+
+    .grade-choice:focus-visible {
+      outline: 4px solid rgba(98, 100, 167, 0.22);
+      outline-offset: 3px;
+    }
+
+    .grade-choice-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .grade-card {
+      background: var(--white);
+      border: 1px solid var(--grade-border);
+      border-top: 6px solid var(--grade-color);
+      border-radius: 8px;
+      box-shadow: 0 12px 26px rgba(70, 71, 117, 0.09);
+      display: block;
+      overflow: hidden;
+    }
+
+    body.js-enabled .grade-card {
+      display: none;
+    }
+
+    body.js-enabled .grade-card.is-active {
+      display: block;
+    }
+
+    .grade-card-header {
+      background: linear-gradient(90deg, var(--grade-soft), #ffffff);
+      color: var(--grade-color);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+    }
+
+    [dir="rtl"] .grade-card-header {
+      background: linear-gradient(270deg, var(--grade-soft), #ffffff);
+    }
+
+    .grade-card-header h3 {
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .class-list {
+      display: grid;
+      gap: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .class-item {
+      align-items: center;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 12px;
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding: 14px 16px;
+    }
+
+    [dir="rtl"] .class-item {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .class-meta {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    a.link-button {
+      align-items: center;
+      background: var(--teams);
+      border-radius: 6px;
+      box-shadow: 0 8px 16px rgba(98, 100, 167, 0.22);
+      color: var(--white);
+      display: inline-flex;
+      font-weight: bold;
+      gap: 8px;
+      justify-content: center;
+      line-height: 1.35;
+      min-height: 40px;
+      padding: 10px 14px;
+      text-decoration: none;
+      transition: transform 140ms ease, background 140ms ease;
+      white-space: nowrap;
+      min-width: 178px;
+    }
+
+    a.link-button::before {
+      background: rgba(255, 255, 255, 0.24);
+      border-radius: 4px;
+      content: "T";
+      display: inline-grid;
+      font-size: 0.8rem;
+      height: 22px;
+      place-items: center;
+      width: 22px;
+    }
+
+    a.link-button:hover {
+      background: var(--teams-dark);
+      transform: translateY(-1px);
+    }
+
+    a.link-button:focus-visible {
+      background: var(--teams-dark);
+      outline: 4px solid rgba(22, 138, 67, 0.32);
+      outline-offset: 3px;
+      transform: translateY(-1px);
+    }
+
+    .note {
+      align-items: flex-start;
+      background: #fffaf0;
+      border-left: 5px solid var(--uae-green);
+      color: #4f4966;
+      display: flex;
+      gap: 10px;
+      line-height: 1.5;
+      margin: 0;
+      padding: 16px 22px 18px;
+    }
+
+    [dir="rtl"] .note {
+      border-left: 0;
+      border-right: 5px solid var(--uae-green);
+    }
+
+    .note strong {
+      color: var(--teams-dark);
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 14px 10px;
+      }
+
+      .header {
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .hero {
+        padding: 16px 14px 20px;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.75rem, 12vw, 2.45rem);
+        line-height: 1.25;
+      }
+
+      .hero-copy {
+        gap: 14px;
+        grid-template-columns: 1fr;
+      }
+
+      .hero-ar {
+        max-width: none;
+      }
+
+      .hero p {
+        font-size: 0.98rem;
+        line-height: 1.75;
+      }
+
+      .brand-row,
+      .card-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .header-actions {
+        justify-content: flex-start;
+      }
+
+      .school-brand {
+        align-items: center;
+        flex-direction: row;
+      }
+
+      .school-logo {
+        height: 48px;
+        padding: 0;
+        width: 118px;
+      }
+
+      .school-name strong {
+        font-size: 0.92rem;
+      }
+
+      .school-name span {
+        font-size: 0.88rem;
+      }
+
+      .card-header {
+        gap: 4px;
+        padding: 14px 16px;
+      }
+
+      .table-wrap {
+        background: #f8f7ff;
+        overflow: visible;
+        padding: 12px;
+      }
+
+      .grade-picker {
+        flex-direction: column;
+        padding: 12px;
+      }
+
+      .grade-choice {
+        min-height: 108px;
+        padding: 14px;
+      }
+
+      .grade-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 13px 14px;
+      }
+
+      .class-item {
+        align-items: stretch;
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+
+      .class-meta {
+        align-items: flex-start;
+      }
+
+      .grade-picker > .grade-choice,
+      .grade-picker > .grade-card {
+        order: 0;
+        flex: auto;
+      }
+
+      table,
+      tbody,
+      tr,
+      td,
+      th {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      .grade-row {
+        border-left: 0;
+        margin: 6px 0 10px;
+      }
+
+      .grade-row th {
+        background: transparent;
+        border-bottom: 0;
+        padding: 4px 2px;
+      }
+
+      tr[data-grade] {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-left: 6px solid var(--grade-color);
+        border-radius: 8px;
+        box-shadow: 0 10px 22px rgba(70, 71, 117, 0.08);
+        margin-bottom: 10px;
+        overflow: hidden;
+      }
+
+      [dir="rtl"] tr[data-grade] {
+        border: 1px solid var(--line);
+        border-right: 6px solid var(--grade-color);
+      }
+
+      tr[data-grade]:hover {
+        background: var(--white);
+      }
+
+      td {
+        border-bottom: 0;
+        padding: 14px;
+        width: 100%;
+      }
+
+      thead th:last-child,
+      thead th:first-child,
+      td:last-child,
+      td:first-child {
+        width: 100%;
+      }
+
+      td[data-label="Classroom Link"] {
+        padding-top: 0;
+      }
+
+      tr[data-grade] td + td {
+        padding-top: 0;
+      }
+
+      .class-pill {
+        align-items: flex-start;
+        display: flex;
+      }
+
+      .class-title {
+        font-size: 1rem;
+      }
+
+      a.link-button {
+        min-height: 44px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header hero">
+      <div class="brand-row">
+        <div class="school-brand">
+          <img class="school-logo" src="logo2-white.png" alt="Al Maeirid C1 school logo">
+          <div class="school-name">
+            <strong>Al Maeirid C1</strong>
+            <span lang="ar" dir="rtl">&#1575;&#1604;&#1605;&#1593;&#1610;&#1585;&#1610;&#1590; - &#1581;1</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="badge lang-ar">Teams &#1575;&#1604;&#1601;&#1589;&#1608;&#1604;</span>
+          <span class="badge lang-en">Teams Classrooms</span>
+          <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch to English" aria-pressed="false">English</button>
+        </div>
+      </div>
+      <div class="hero-copy">
+        <div class="lang-en">
+          <h1>Virtual Classroom Links</h1>
+          <p>Ahlan students. Find your grade and section, then join your Microsoft Teams classroom from one bright, friendly place.</p>
+        </div>
+        <div class="hero-ar lang-ar" dir="rtl" lang="ar">
+          <h1>&#1585;&#1608;&#1575;&#1576;&#1591; &#1575;&#1604;&#1601;&#1589;&#1608;&#1604; &#1575;&#1604;&#1575;&#1601;&#1578;&#1585;&#1575;&#1590;&#1610;&#1577;</h1>
+          <p>&#1571;&#1607;&#1604;&#1575;&#1611; &#1576;&#1591;&#1604;&#1575;&#1576;&#1606;&#1575;. &#1575;&#1582;&#1578;&#1585; &#1575;&#1604;&#1589;&#1601; &#1608;&#1575;&#1604;&#1588;&#1593;&#1576;&#1577; &#1579;&#1605; &#1575;&#1606;&#1590;&#1605; &#1573;&#1604;&#1609; &#1601;&#1589;&#1604;&#1603; &#1593;&#1576;&#1585; Microsoft Teams.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="view-stack">
+      <div class="card lang-ar" dir="rtl" lang="ar">
+        <div class="card-header">
+          <h2>&#1583;&#1604;&#1610;&#1604; &#1575;&#1604;&#1601;&#1589;&#1608;&#1604;</h2>
+          <span>&#1575;&#1582;&#1578;&#1585; &#1575;&#1604;&#1589;&#1601; &#1579;&#1605; &#1575;&#1604;&#1588;&#1593;&#1576;&#1577;</span>
+        </div>
+        <div class="grade-picker" aria-label="&#1575;&#1582;&#1578;&#1610;&#1575;&#1585; &#1575;&#1604;&#1589;&#1601;">
+          <button class="grade-choice" type="button" data-grade="1"><span class="grade-choice-title">&#1575;&#1604;&#1589;&#1601; &#1575;&#1604;&#1571;&#1608;&#1604;</span></button>
+          <section class="grade-card" data-grade="1">
+            <div class="grade-card-header"><h3>&#1575;&#1604;&#1589;&#1601; &#1575;&#1604;&#1571;&#1608;&#1604;</h3></div>
+            <ul class="class-list">
+              <li class="class-item"><div class="class-meta"><span class="class-code">G1/1</span><span class="class-title">&#1575;&#1604;&#1588;&#1593;&#1576;&#1577; 1</span></div><a class="link-button" href="https://teams.microsoft.com/meet/323026908199191?p=dCHMdPHDKK6uutjEMq" target="_blank" rel="noopener">&#1583;&#1582;&#1608;&#1604; G1/1</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G1/2</span><span class="class-title">&#1575;&#1604;&#1588;&#1593;&#1576;&#1577; 2</span></div><a class="link-button" href="https://teams.microsoft.com/meet/330968980962409?p=PAi11BHUHDTXfA27gs" target="_blank" rel="noopener">&#1583;&#1582;&#1608;&#1604; G1/2</a></li>
+            </ul>
+          </section>
+          <button class="grade-choice" type="button" data-grade="2"><span class="grade-choice-title">&#1575;&#1604;&#1589;&#1601; &#1575;&#1604;&#1579;&#1575;&#1606;&#1610;</span></button>
+          <section class="grade-card" data-grade="2">
+            <div class="grade-card-header"><h3>&#1575;&#1604;&#1589;&#1601; &#1575;&#1604;&#1579;&#1575;&#1606;&#1610;</h3></div>
+            <ul class="class-list">
+              <li class="class-item"><div class="class-meta"><span class="class-code">G2/1</span><span class="class-title">&#1575;&#1604;&#1588;&#1593;&#1576;&#1577; 1</span></div><a class="link-button" href="https://teams.microsoft.com/meet/32010183483078?p=Vn0rzcGE7cSguPuStN" target="_blank" rel="noopener">&#1583;&#1582;&#1608;&#1604; G2/1</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G2/2</span><span class="class-title">&#1575;&#1604;&#1588;&#1593;&#1576;&#1577; 2</span></div><a class="link-button" href="https://teams.microsoft.com/meet/336344610012305?p=t5AhHabd943aY5zsKX" target="_blank" rel="noopener">&#1583;&#1582;&#1608;&#1604; G2/2</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G2/3</span><span class="class-title">&#1575;&#1604;&#1588;&#1593;&#1576;&#1577; 3</span></div><a class="link-button" href="https://teams.microsoft.com/meet/372545534122652?p=SUeJ7681lK9y0RVeT2" target="_blank" rel="noopener">&#1583;&#1582;&#1608;&#1604; G2/3</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G2/4</span><span class="class-title">&#1575;&#1604;&#1588;&#1593;&#1576;&#1577; 4</span></div><a class="link-button" href="https://teams.microsoft.com/meet/379137737100956?p=6ajrBHjiIdej5ld7oT" target="_blank" rel="noopener">&#1583;&#1582;&#1608;&#1604; G2/4</a></li>
+            </ul>
+          </section>
+          <button class="grade-choice" type="button" data-grade="3"><span class="grade-choice-title">&#1575;&#1604;&#1589;&#1601; &#1575;&#1604;&#1579;&#1575;&#1604;&#1579;</span></button>
+          <section class="grade-card" data-grade="3">
+            <div class="grade-card-header"><h3>&#1575;&#1604;&#1589;&#1601; &#1575;&#1604;&#1579;&#1575;&#1604;&#1579;</h3></div>
+            <ul class="class-list">
+              <li class="class-item"><div class="class-meta"><span class="class-code">G3/1</span><span class="class-title">&#1575;&#1604;&#1588;&#1593;&#1576;&#1577; 1</span></div><a class="link-button" href="https://teams.microsoft.com/meet/314922996279566?p=jC3vKuW6QcuQtU9TnK" target="_blank" rel="noopener">&#1583;&#1582;&#1608;&#1604; G3/1</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G3/2</span><span class="class-title">&#1575;&#1604;&#1588;&#1593;&#1576;&#1577; 2</span></div><a class="link-button" href="https://teams.microsoft.com/meet/356611252972356?p=VD764qPqxkVlmYeY9y" target="_blank" rel="noopener">&#1583;&#1582;&#1608;&#1604; G3/2</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G3/3</span><span class="class-title">&#1575;&#1604;&#1588;&#1593;&#1576;&#1577; 3</span></div><a class="link-button" href="https://teams.microsoft.com/meet/396715427853042?p=9gqm7SPUUrVwb3Azoo" target="_blank" rel="noopener">&#1583;&#1582;&#1608;&#1604; G3/3</a></li>
+            </ul>
+          </section>
+          <button class="grade-choice" type="button" data-grade="4"><span class="grade-choice-title">&#1575;&#1604;&#1589;&#1601; &#1575;&#1604;&#1585;&#1575;&#1576;&#1593;</span></button>
+          <section class="grade-card" data-grade="4">
+            <div class="grade-card-header"><h3>&#1575;&#1604;&#1589;&#1601; &#1575;&#1604;&#1585;&#1575;&#1576;&#1593;</h3></div>
+            <ul class="class-list">
+              <li class="class-item"><div class="class-meta"><span class="class-code">G4/1</span><span class="class-code">G4/3</span><span class="class-title">&#1575;&#1604;&#1588;&#1593;&#1576; 1 &#1608; 3</span><span class="shared-label">&#1601;&#1589;&#1604; &#1605;&#1588;&#1578;&#1585;&#1603;</span></div><a class="link-button" href="https://teams.microsoft.com/meet/365130144524601?p=SjAe1b8WpJFailvXwJ" target="_blank" rel="noopener">&#1583;&#1582;&#1608;&#1604; G4/1 & G4/3</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G4/2</span><span class="class-code">G4/5</span><span class="class-title">&#1575;&#1604;&#1588;&#1593;&#1576; 2 &#1608; 5</span><span class="shared-label">&#1601;&#1589;&#1604; &#1605;&#1588;&#1578;&#1585;&#1603;</span></div><a class="link-button" href="https://teams.microsoft.com/meet/32080121281980?p=KDEKhoi52imSR3y1Iu" target="_blank" rel="noopener">&#1583;&#1582;&#1608;&#1604; G4/2 & G4/5</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G4/4</span><span class="class-title">&#1575;&#1604;&#1588;&#1593;&#1576;&#1577; 4</span></div><a class="link-button" href="https://teams.microsoft.com/meet/386265658451523?p=ZNJYPG17oB4WxDfaXH" target="_blank" rel="noopener">&#1583;&#1582;&#1608;&#1604; G4/4</a></li>
+            </ul>
+          </section>
+        </div>
+        <p class="note"><strong>&#1605;&#1604;&#1575;&#1581;&#1592;&#1577;:</strong> &#1575;&#1582;&#1578;&#1585; &#1575;&#1604;&#1589;&#1601; &#1579;&#1605; &#1575;&#1590;&#1594;&#1591; &#1586;&#1585; Teams &#1604;&#1604;&#1575;&#1606;&#1590;&#1605;&#1575;&#1605; &#1573;&#1604;&#1609; &#1575;&#1604;&#1601;&#1589;&#1604; &#1575;&#1604;&#1589;&#1581;&#1610;&#1581;.</p>
+      </div>
+
+      <div class="card lang-en">
+        <div class="card-header">
+          <h2>Classroom Directory</h2>
+          <span>Choose a grade, then a section</span>
+        </div>
+        <div class="grade-picker" aria-label="Choose grade">
+          <button class="grade-choice" type="button" data-grade="1"><span class="grade-choice-title">Grade 1</span></button>
+          <section class="grade-card" data-grade="1">
+            <div class="grade-card-header"><h3>Grade 1</h3></div>
+            <ul class="class-list">
+              <li class="class-item"><div class="class-meta"><span class="class-code">G1/1</span><span class="class-title">Section 1</span></div><a class="link-button" href="https://teams.microsoft.com/meet/323026908199191?p=dCHMdPHDKK6uutjEMq" target="_blank" rel="noopener">Join G1/1</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G1/2</span><span class="class-title">Section 2</span></div><a class="link-button" href="https://teams.microsoft.com/meet/330968980962409?p=PAi11BHUHDTXfA27gs" target="_blank" rel="noopener">Join G1/2</a></li>
+            </ul>
+          </section>
+          <button class="grade-choice" type="button" data-grade="2"><span class="grade-choice-title">Grade 2</span></button>
+          <section class="grade-card" data-grade="2">
+            <div class="grade-card-header"><h3>Grade 2</h3></div>
+            <ul class="class-list">
+              <li class="class-item"><div class="class-meta"><span class="class-code">G2/1</span><span class="class-title">Section 1</span></div><a class="link-button" href="https://teams.microsoft.com/meet/32010183483078?p=Vn0rzcGE7cSguPuStN" target="_blank" rel="noopener">Join G2/1</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G2/2</span><span class="class-title">Section 2</span></div><a class="link-button" href="https://teams.microsoft.com/meet/336344610012305?p=t5AhHabd943aY5zsKX" target="_blank" rel="noopener">Join G2/2</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G2/3</span><span class="class-title">Section 3</span></div><a class="link-button" href="https://teams.microsoft.com/meet/372545534122652?p=SUeJ7681lK9y0RVeT2" target="_blank" rel="noopener">Join G2/3</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G2/4</span><span class="class-title">Section 4</span></div><a class="link-button" href="https://teams.microsoft.com/meet/379137737100956?p=6ajrBHjiIdej5ld7oT" target="_blank" rel="noopener">Join G2/4</a></li>
+            </ul>
+          </section>
+          <button class="grade-choice" type="button" data-grade="3"><span class="grade-choice-title">Grade 3</span></button>
+          <section class="grade-card" data-grade="3">
+            <div class="grade-card-header"><h3>Grade 3</h3></div>
+            <ul class="class-list">
+              <li class="class-item"><div class="class-meta"><span class="class-code">G3/1</span><span class="class-title">Section 1</span></div><a class="link-button" href="https://teams.microsoft.com/meet/314922996279566?p=jC3vKuW6QcuQtU9TnK" target="_blank" rel="noopener">Join G3/1</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G3/2</span><span class="class-title">Section 2</span></div><a class="link-button" href="https://teams.microsoft.com/meet/356611252972356?p=VD764qPqxkVlmYeY9y" target="_blank" rel="noopener">Join G3/2</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G3/3</span><span class="class-title">Section 3</span></div><a class="link-button" href="https://teams.microsoft.com/meet/396715427853042?p=9gqm7SPUUrVwb3Azoo" target="_blank" rel="noopener">Join G3/3</a></li>
+            </ul>
+          </section>
+          <button class="grade-choice" type="button" data-grade="4"><span class="grade-choice-title">Grade 4</span></button>
+          <section class="grade-card" data-grade="4">
+            <div class="grade-card-header"><h3>Grade 4</h3></div>
+            <ul class="class-list">
+              <li class="class-item"><div class="class-meta"><span class="class-code">G4/1</span><span class="class-code">G4/3</span><span class="class-title">Sections 1 and 3</span><span class="shared-label">Shared classroom</span></div><a class="link-button" href="https://teams.microsoft.com/meet/365130144524601?p=SjAe1b8WpJFailvXwJ" target="_blank" rel="noopener">Join G4/1 & G4/3</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G4/2</span><span class="class-code">G4/5</span><span class="class-title">Sections 2 and 5</span><span class="shared-label">Shared classroom</span></div><a class="link-button" href="https://teams.microsoft.com/meet/32080121281980?p=KDEKhoi52imSR3y1Iu" target="_blank" rel="noopener">Join G4/2 & G4/5</a></li>
+              <li class="class-item"><div class="class-meta"><span class="class-code">G4/4</span><span class="class-title">Section 4</span></div><a class="link-button" href="https://teams.microsoft.com/meet/386265658451523?p=ZNJYPG17oB4WxDfaXH" target="_blank" rel="noopener">Join G4/4</a></li>
+            </ul>
+          </section>
+        </div>
+        <p class="note"><strong>Tip:</strong> Choose your grade card, then use the Teams button beside your section.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.body.classList.add("js-enabled");
+
+    const languageToggle = document.getElementById("languageToggle");
+
+    languageToggle.addEventListener("click", () => {
+      const isEnglish = document.body.classList.toggle("english");
+      document.documentElement.lang = isEnglish ? "en" : "ar";
+      document.documentElement.dir = isEnglish ? "ltr" : "rtl";
+      languageToggle.textContent = isEnglish ? "\u0627\u0644\u0639\u0631\u0628\u064a\u0629" : "English";
+      languageToggle.setAttribute("aria-pressed", String(isEnglish));
+      languageToggle.setAttribute(
+        "aria-label",
+        isEnglish ? "Switch to Arabic" : "Switch to English"
+      );
+    });
+
+    document.querySelectorAll(".card").forEach((directory) => {
+      const choices = directory.querySelectorAll(".grade-choice");
+      const panels = directory.querySelectorAll(".grade-card");
+
+      choices.forEach((choice) => {
+        choice.setAttribute("aria-pressed", "false");
+
+        choice.addEventListener("click", () => {
+          const isTogglingOff = choice.classList.contains('is-active');
+          const selectedGrade = choice.dataset.grade;
+
+          // Deactivate all first.
+          choices.forEach(c => {
+            c.classList.remove('is-active');
+            c.setAttribute('aria-pressed', 'false');
+          });
+          panels.forEach(p => p.classList.remove('is-active'));
+
+          if (!isTogglingOff) {
+            choice.classList.add('is-active');
+            choice.setAttribute('aria-pressed', 'true');
+            const panelToShow = directory.querySelector(`.grade-card[data-grade="${selectedGrade}"]`);
+            panelToShow.classList.add('is-active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
